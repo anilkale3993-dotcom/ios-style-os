@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liquid Glass Control Center</title>
+<style>
+*{box-sizing:border-box}
+body{
+     margin:0;min-height:100vh;color:white;font-family:Arial,sans-serif;
+      background:radial-gradient(circle at 20% 20%,#829acb,transparent 40%),
+       radial-gradient(circle at 80% 80%,#a276b4,transparent 40%),
+        linear-gradient(145deg,#101c39,#38294f);
+         display:flex;justify-content:center;align-items:center
+}
+.panel{
+     width:min(100%,430px);min-height:100vh;padding:35px 20px;
+      background:#10101b35;backdrop-filter:blur(20px)
+}
+h2{font-size:28px;margin:15px 0 25px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.glass{
+     border:1px solid #ffffff55;border-radius:25px;
+      background:#ffffff25;backdrop-filter:blur(25px);
+       padding:18px;box-shadow:0 10px 30px #0003
+}
+.network{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.toggle{
+     border:0;border-radius:18px;padding:15px 5px;
+      color:white;background:#ffffff24;font-size:14px
+}
+.toggle.active{background:#4789e9}
+.symbol{display:block;font-size:25px;margin-bottom:8px}
+.music{margin-top:15px}
+.music-title{font-size:17px;font-weight:bold}
+.music-sub{font-size:13px;opacity:.75;margin-top:6px}
+.controls{display:flex;justify-content:space-around;margin-top:18px;font-size:23px}
+label{display:block;font-size:14px;margin-bottom:12px}
+input[type=range]{width:100%;accent-color:white}
+.slider-card{margin-top:15px}
+.bottom{display:flex;justify-content:space-between;margin-top:18px}
+.round{width:58px;height:58px;border:1px solid #ffffff55;border-radius:50%;background:#ffffff25;color:white;font-size:24px}
+</style>
+</head>
+<body>
+<main class="panel">
+<h2>Control Center</h2>
+<div class="grid">
+<section class="glass">
+<div class="network">
+<button class="toggle active" onclick="toggle(this)"><span class="symbol">◉</span>Wi-Fi</button>
+<button class="toggle" onclick="toggle(this)"><span class="symbol">ᛒ</span>Bluetooth</button>
+<button class="toggle" onclick="toggle(this)"><span class="symbol">▥</span>Mobile Data</button>
+<button class="toggle" onclick="toggle(this)"><span class="symbol">✈</span>Airplane</button>
+</div>
+</section>
+<section class="glass">
+<label>Brightness</label>
+<input type="range" min="0" max="100" value="75">
+<label style="margin-top:25px">Volume</label>
+<input type="range" min="0" max="100" value="60">
+</section>
+</div>
+<section class="glass music">
+<div class="music-title">Now Playing</div>
+<div class="music-sub">Your music will appear here</div>
+<div class="controls">
+<span>◀</span><span>▶</span><span>▶▶</span>
+</div>
+</section>
+<div class="bottom">
+<button class="round" aria-label="Flashlight">◉</button>
+<button class="round" aria-label="Camera">◎</button>
+</div>
+</main>
+<script>
+function toggle(button){
+     button.classList.toggle("active");
+}
+</script>
+</body>
+</html>
