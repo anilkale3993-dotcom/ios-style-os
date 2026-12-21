@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iOS Style OS Lock Screen</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: white;
+  background:
+    radial-gradient(circle at 20% 20%, #a9b8df 0, transparent 35%),
+    radial-gradient(circle at 80% 75%, #8767a9 0, transparent 40%),
+    linear-gradient(145deg, #182d52, #392b56, #111827);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.screen {
+  width: min(100%, 430px);
+  min-height: 100vh;
+  padding: 65px 24px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(180deg, #ffffff10, #00000020);
+}
+
+.date {
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.clock {
+  font-size: clamp(76px, 22vw, 112px);
+  font-weight: 300;
+  letter-spacing: -5px;
+  margin-top: 8px;
+  text-shadow: 0 4px 30px #0005;
+}
+
+.notifications {
+  width: 100%;
+  margin-top: 75px;
+  padding: 20px;
+  text-align: left;
+  border: 1px solid #ffffff55;
+  border-radius: 25px;
+  background: #ffffff24;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: 0 12px 35px #0003;
+}
+
+.app {
+  font-size: 12px;
+  opacity: .8;
+  margin-bottom: 8px;
+}
+
+.message {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.sub {
+  font-size: 14px;
+  opacity: .85;
+  margin-top: 6px;
+}
+
+.shortcuts {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  padding: 35px 12px 10px;
+}
+
+.shortcut {
+  width: 55px;
+  height: 55px;
+  border: 1px solid #ffffff55;
+  border-radius: 50%;
+  background: #ffffff30;
+  backdrop-filter: blur(18px);
+  font-size: 23px;
+  color: white;
+  display: grid;
+  place-items: center;
+}
+
+.hint {
+  font-size: 12px;
+  opacity: .8;
+  margin-top: 15px;
+}
+</style>
+</head>
+<body>
+<main class="screen">
+  <div class="date" id="date">Monday, December 21</div>
+  <div class="clock" id="clock">09:41</div>
+
+  <section class="notifications">
+    <div class="app">MESSAGES · NOW</div>
+    <div class="message">Welcome to iOS Style OS</div>
+    <div class="sub">Your Liquid Glass experience starts here.</div>
+  </section>
+
+  <div class="shortcuts">
+    <div class="shortcut" aria-label="Flashlight">◉</div>
+    <div class="shortcut" aria-label="Camera">◎</div>
+  </div>
+  <div class="hint">Swipe up to unlock</div>
+</main>
+
+<script>
+function updateClock() {
+  const now = new Date();
+  document.getElementById("clock").textContent =
+    now.toLocaleTimeString([], {hour: "2-digit", minute: "2-digit", hour12: false});
+  document.getElementById("date").textContent =
+    now.toLocaleDateString([], {weekday: "long", month: "long", day: "numeric"});
+}
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+</body>
+</html>
